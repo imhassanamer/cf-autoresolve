@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cf-autoresolve"
+version = "0.1.0"
+description = "Auto-resolve Cloudflare Turnstile challenge pages over a CDP session"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "YOUR NAME", email = "you@example.com" }]
+keywords = ["cloudflare", "turnstile", "cdp", "nodriver", "playwright", "scraping"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = []  # stdlib only at import time; cv2/numpy are lazy
+
+[project.optional-dependencies]
+detect = ["opencv-python-headless>=4.8", "numpy>=1.24"]
+all = ["cf-autoresolve[detect]"]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/cf-autoresolve"
+Repository = "https://github.com/OWNER/cf-autoresolve"
+Issues = "https://github.com/OWNER/cf-autoresolve/issues"
+Changelog = "https://github.com/OWNER/cf-autoresolve/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cf_autoresolve"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/cf_autoresolve/cf_template.png" = "cf_autoresolve/cf_template.png"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
