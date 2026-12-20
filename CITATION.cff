@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software in research or production pipelines, please cite it using these metadata."
+title: "cf-autoresolve"
+version: "0.1.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/OWNER/cf-autoresolve"
+license: MIT
+authors:
+  - family-names: "YOUR_LAST"
+    given-names: "YOUR_FIRST"
